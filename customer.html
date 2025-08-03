@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เลือกของที่ระลึก</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #8db7f6, #19273c);
+      font-family: 'Prompt', sans-serif;
+      color: #333;
+      text-align: center;
+    }
+
+    h1 {
+      color: white;
+      margin-top: 30px;
+    }
+
+    .product-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px;
+      gap: 20px;
+    }
+
+    .product-item {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 250px;
+      padding: 20px;
+    }
+
+    .product-item img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .product-info {
+      margin-top: 10px;
+      font-size: 16px;
+      text-align: left;
+    }
+
+    .qty-control {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+      gap: 5px;
+    }
+
+    .qty-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-control button {
+      padding: 5px 15px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .stock-text {
+      font-size: 14px;
+      color: #888;
+    }
+
+    #orderBtn {
+      margin: 30px;
+      padding: 12px 30px;
+      font-size: 18px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      width: 400px;
+      text-align: left;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .modal-content label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .modal-content button[type="submit"] {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>เลือกของที่ระลึก</h1>
+  <div class="product-list">
+
+    <!-- สินค้า 1 -->
+    <div class="product-item" data-name="เสื้อ" data-price="350" data-stock="5">
+      <img src="image/shirt-removebg-preview.png" alt="shirt">
+      <div class="product-info">
+        <strong>ประเภท:</strong> เสื้อ<br>
+        <strong>ราคา:</strong> 350 บาท
+      </div>
+      <div class="qty-control">
+        <div class="qty-buttons">
+          <button onclick="updateQty(this, -1)">-</button>
+          <span class="qty">0</span>
+          <button onclick="updateQty(this, 1)">+</button>
+        </div>
+        <span class="stock-text">เหลือ <span class="stock">10</span> ชิ้น</span>
+      </div>
+    </div>
+
+    <!-- สินค้า 2 -->
+    <div class="product-item" data-name="กระเป๋า" data-price="450" data-stock="3">
+      <img src="image/กระเป๋าหล่อ.png" alt="bag">
+      <div class="product-info">
+        <strong>ประเภท:</strong> กระเป๋า<br>
+        <strong>ราคา:</strong> 450 บาท
+      </div>
+      <div class="qty-control">
+        <div class="qty-buttons">
+          <button onclick="updateQty(this, -1)">-</button>
+          <span class="qty">0</span>
+          <button onclick="updateQty(this, 1)">+</button>
+        </div>
+        <span class="stock-text">เหลือ <span class="stock">5</span> ชิ้น</span>
+      </div>
+    </div>
+
+    <!-- สินค้า 3 -->
+    <div class="product-item" data-name="แก้ว" data-price="250" data-stock="7">
+      <img src="image/แก้วteyi.png" alt="mug">
+      <div class="product-info">
+        <strong>ประเภท:</strong> แก้ว<br>
+        <strong>ราคา:</strong> 250 บาท
+      </div>
+      <div class="qty-control">
+        <div class="qty-buttons">
+          <button onclick="updateQty(this, -1)">-</button>
+          <span class="qty">0</span>
+          <button onclick="updateQty(this, 1)">+</button>
+        </div>
+        <span class="stock-text">เหลือ <span class="stock">20</span> ชิ้น</span>
+      </div>
+    </div>
+
+  </div>
+
+  <button id="orderBtn" onclick="openForm()">สั่งซื้อ</button>
+
+  <!-- Modal -->
+  <div class="modal" id="orderModal">
+    <form class="modal-content" onsubmit="return submitOrder(event)">
+      <h2>ฟอร์มสั่งซื้อ</h2>
+      <label>ชื่อ-นามสกุล: <input type="text" name="name" required></label>
+      <label>ที่อยู่: <textarea name="address" required></textarea></label>
+      <label>เบอร์โทร: <input type="tel" name="phone" required></label>
+      <label>วันที่ซื้อ: <input type="date" name="date" required></label>
+      <label>ช่องทางชำระเงิน:
+        <select name="payment" required>
+          <option>โอนผ่านธนาคาร</option>
+          <option>ชำระปลายทาง</option>
+          <option>พร้อมเพย์</option>
+        </select>
+      </label>
+      <button type="submit">ยืนยันคำสั่งซื้อ</button>
+    </form>
+  </div>
+
+  <script>
+    function updateQty(btn, change) {
+      const control = btn.closest(".qty-control");
+      const item = btn.closest(".product-item");
+      const qtySpan = control.querySelector(".qty");
+      const stockSpan = item.querySelector(".stock");
+      const stock = parseInt(item.dataset.stock);
+      let qty = parseInt(qtySpan.textContent);
+
+      qty = Math.max(0, Math.min(qty + change, stock));
+      qtySpan.textContent = qty;
+    }
+
+    function openForm() {
+      document.getElementById("orderModal").style.display = "flex";
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+
+      const items = document.querySelectorAll(".product-item");
+      let summary = "รายการที่คุณสั่งซื้อ:\n\n";
+      let hasItem = false;
+
+      items.forEach(item => {
+        const name = item.dataset.name;
+        const price = item.dataset.price;
+        const qty = item.querySelector(".qty").textContent;
+        if (parseInt(qty) > 0) {
+          summary += `- ${name} (${qty} ชิ้น x ${price} บาท)\n`;
+          hasItem = true;
+        }
+      });
+
+      if (!hasItem) {
+        alert("กรุณาเลือกสินค้าก่อนสั่งซื้อ");
+        return false;
+      }
+
+      alert(summary + "\nระบบจะดำเนินการต่อไป...");
+      document.getElementById("orderModal").style.display = "none";
+      return true;
+    }
+
+    // ปิด modal เมื่อคลิกข้างนอก
+    window.onclick = function(e) {
+      const modal = document.getElementById("orderModal");
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>

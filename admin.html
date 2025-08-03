@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>จัดการ Stock ของที่ระลึก</title>
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom , #8db7f6, #19273c); 
+      text-align: center;
+    }
+
+    form {
+      background: white;
+      width: 40%;
+      padding: 100px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .custom-file-upload {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 5px;
+    }
+
+    #fileName {
+      display: inline-block;
+      margin-left: 10px;
+      font-style: italic;
+      color: #333;
+    }
+
+    button[type="submit"] {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .product-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      width: 80%;
+      max-width: 800px;
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .product-item img {
+      max-width: 180px;
+      max-height: 180px;
+      margin-right: 20px;
+      border-radius: 10px;
+    }
+
+    .product-info {
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>เพิ่มรายการสินค้า</h1>
+  <form id="productForm">
+    <label>ประเภทสินค้า:
+      <select name="type">
+        <option>เสื้อ</option>
+        <option>กระเป๋า</option>
+        <option>แก้ว</option>
+        <option>หมวก</option>
+        <option>ร่ม</option>
+        <option>เข็มกลัด</option>
+        <option>สมุด</option>
+        <option>ปากกา</option>
+      </select>
+    </label>
+
+    <label>สี:
+      <input type="text" name="color">
+    </label>
+
+    <label>size:
+      <input type="text" name="size">
+    </label>
+
+    <label>ราคา:
+      <input type="number" name="price">
+    </label>
+
+    <label>จำนวนสินค้าในสต๊อก:
+      <input type="number" name="stock" min="0">
+    </label>
+
+    <label for="fileUpload" class="custom-file-upload">เลือกไฟล์</label>
+    <input type="file" id="fileUpload" name="file" style="display: none;" accept="image/*">
+    <span id="fileName">ยังไม่ได้เลือกไฟล์</span>
+
+    <br>
+    <button type="submit">เพิ่มสินค้า</button>
+  </form>
+
+  <div class="product-list" id="productList">
+
+    <!-- สินค้าชิ้นที่ 1 -->
+    <div class="product-item">
+      <img src="image/shirt-removebg-preview.png" alt="Product image">
+      <div class="product-info">
+        <strong>ประเภท:</strong> เสื้อ<br>
+        <strong>สี:</strong> ดำ<br>
+        <strong>ขนาด:</strong> XL<br>
+        <strong>ราคา:</strong> 350 บาท<br>
+        <strong>สินค้าในสต๊อก:</strong> 10 ชิ้น
+      </div>
+    </div>
+
+    <!-- สินค้าชิ้นที่ 2 -->
+    <div class="product-item">
+      <img src="image/กระเป๋าหล่อ.png" alt="Product bag image">
+      <div class="product-info">
+        <strong>ประเภท:</strong> กระเป๋า<br>
+        <strong>สี:</strong> ดำ<br>
+        <strong>ขนาด:</strong> ใหญ่<br>
+        <strong>ราคา:</strong> 450 บาท<br>
+        <strong>สินค้าในสต๊อก:</strong> 5 ชิ้น
+      </div>
+    </div>
+
+    <!-- สินค้าชิ้นที่ 3 -->
+    <div class="product-item">
+      <img src="image/แก้วteyi.png" alt="Product mug image">
+      <div class="product-info">
+        <strong>ประเภท:</strong> แก้ว<br>
+        <strong>สี:</strong> ดำ<br>
+        <strong>ขนาด:</strong> ใหญ่<br>
+        <strong>ราคา:</strong> 250 บาท<br>
+        <strong>สินค้าในสต๊อก:</strong> 20 ชิ้น
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileUpload');
+    const fileNameDisplay = document.getElementById('fileName');
+    const form = document.getElementById('productForm');
+    const productList = document.getElementById('productList');
+
+    fileInput.addEventListener('change', function () {
+      fileNameDisplay.textContent = this.files[0]?.name || 'ยังไม่ได้เลือกไฟล์';
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const type = form.type.value;
+      const color = form.color.value;
+      const size = form.size.value;
+      const price = form.price.value;
+      const stock = form.stock.value;
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("กรุณาเลือกไฟล์ภาพ");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const productItem = document.createElement('div');
+        productItem.className = 'product-item';
+
+        productItem.innerHTML = `
+          <img src="${event.target.result}" alt="Product Image">
+          <div class="product-info">
+            <strong>ประเภท:</strong> ${type}<br>
+            <strong>สี:</strong> ${color}<br>
+            <strong>ขนาด:</strong> ${size}<br>
+            <strong>ราคา:</strong> ${price} บาท<br>
+            <strong>สินค้าในสต๊อก:</strong> ${stock} ชิ้น
+          </div>
+        `;
+
+        productList.appendChild(productItem);
+        form.reset();
+        fileNameDisplay.textContent = 'ยังไม่ได้เลือกไฟล์';
+      };
+
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
